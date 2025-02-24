@@ -18,6 +18,7 @@ Port scanning is a technique used to identify open ports on a target system. Thi
 ## Implementation Breakdown
 
 ### Basic Scanner (`src/scanner.py`)
+
 This script scans a target IP within a specified port range.
 
 ```python
@@ -70,6 +71,10 @@ if __name__ == "__main__":
   - The script accepts a target IP and a port range.
   - Example usage: `python src/scanner.py scanme.nmap.org 20 100`
 
+### Note :  
+This was the initial version that works scanning ports sequentially, checking one port at a time. However, the latest version now **leverages parallel execution** using Python’s `ThreadPoolExecutor`, making it significantly faster. This allows multiple ports to be scanned simultaneously
+
+🔎 **Learn more about parallel scanning [here](https://github.com/Santiago-Olivera/port-scanner/wiki/Parallel-Port-Scanning).**  
 
 ---
 This documentation provides a foundational understanding of ports, why they are scanned, and an overview of the initial implementation. Further improvements will be added as the project progresses.

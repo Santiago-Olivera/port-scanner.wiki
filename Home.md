@@ -76,6 +76,17 @@ This was the initial version that works scanning ports sequentially, checking on
 
 🔎 **Learn more about parallel scanning [here](https://github.com/Santiago-Olivera/port-scanner/wiki/Parallel-Port-Scanning).**  
 
+## Usage  
+To scan a target, use:  
+```bash
+python src/scanner.py <target-ip> <start-port> <end-port>
+```
+Example : 
+
+```bash
+python src/scanner.py scanme.nmap.org 20 100
+```
+
 ---
 This documentation provides a foundational understanding of ports, why they are scanned, and an overview of the initial implementation. Further improvements will be added as the project progresses.
 

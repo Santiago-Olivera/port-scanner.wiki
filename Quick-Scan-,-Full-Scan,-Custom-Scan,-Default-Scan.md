@@ -27,6 +27,8 @@ If you need a comprehensive scan of **all** possible ports (1-65535), you can us
 If no flags are provided, the scanner defaults to scanning **ports 1-1024**, which are the well-known ports typically used by system services.
 
 ---
+### Additionally, results can now be exported in **JSON** and **CSV** formats.
+
 ## Command Usage Examples
 
 ### Quick Scan (Common Ports Only)
@@ -48,6 +50,15 @@ python src/scanner.py scanme.nmap.org 20 100
 ```bash
 python src/scanner.py scanme.nmap.org
 ```
+### Export Results to JSON
+```sh
+python src/scanner.py scanme.nmap.org --quick --json results.json
+```
+
+### Export Results to CSV
+```sh
+python src/scanner.py scanme.nmap.org --quick --csv results.csv
+```
 
 This ensures users don't accidentally start a full scan without realizing the time implications.
 
@@ -58,4 +69,8 @@ This ensures users don't accidentally start a full scan without realizing the ti
 - **Better Defaults**: Previously, not specifying a range would default to scanning **all** ports, which could be impractical.
 - **User Control**: Now, users can choose between a fast overview (`--quick`), a normal scan (1-1024), or an exhaustive deep scan (`--full-scan`).
 
-This improvement makes the tool more flexible while preventing unnecessary long scans by default.
+## Explanation of Export Feature
+- The `--json` flag allows saving scan results in a structured JSON format.
+- The `--csv` flag exports results into a CSV file, useful for further analysis.
+- Both formats include the port number, status (open/closed), detected service, and response time.
+- This feature is useful for logging scan results or integrating them into other security tools.

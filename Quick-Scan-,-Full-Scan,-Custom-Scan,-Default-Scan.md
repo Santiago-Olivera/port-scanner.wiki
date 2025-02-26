@@ -48,7 +48,6 @@ python src/scanner.py scanme.nmap.org 20 100
 ```bash
 python src/scanner.py scanme.nmap.org
 ```
-```
 
 This ensures users don't accidentally start a full scan without realizing the time implications.
 
